@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Energy Sankey | Simulator</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  </head>
+
+  <body>
+    <header class="container">
+      <h1>Energy Sankey Simulator</h1>
+      <p class="subtitle">
+        Enter one input energy and split it into multiple outputs. The diagram adapts to your data.
+      </p>
+    </header>
+
+    <main class="container grid">
+      <section class="card">
+        <h2>Inputs</h2>
+
+        <div class="row">
+          <label for="diagramTitle">Title</label>
+          <input id="diagramTitle" type="text" placeholder="e.g., Light bulb (100 J)" />
+        </div>
+
+        <div class="row two">
+          <div>
+            <label for="inputName">Input energy label</label>
+            <input id="inputName" type="text" value="Input energy" />
+          </div>
+          <div>
+            <label for="unit">Unit</label>
+            <select id="unit">
+              <option value="J" selected>J</option>
+              <option value="kJ">kJ</option>
+              <option value="%">%</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="inputValue">Input value</label>
+          <input id="inputValue" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g., 100" />
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="outputs-header">
+          <h3>Outputs</h3>
+          <button id="addOutputBtn" class="btn secondary" type="button">+ Add internal output</button>
+        </div>
+
+        <div class="outputs-table" id="outputsTable" aria-label="Tabla de salidas"></div>
+
+        <div class="row options">
+          <label class="check">
+            <input id="autoBalance" type="checkbox" checked />
+            Auto-add <span class="mono">Other / Unaccounted</span> if totals do not match
+          </label>
+
+          <label class="check">
+            <input id="showPercents" type="checkbox" checked />
+            Show percentages on labels
+          </label>
+
+          <label class="check">
+            <input id="colorByType" type="checkbox" checked />
+            Color by output (Effective always green). If off, internals are red
+          </label>
+        </div>
+
+        <div class="row two">
+          <div>
+            <label for="preset">Presets (optional)</label>
+            <select id="preset">
+              <option value="">Choose one</option>
+              <option value="bulb">Light bulb</option>
+              <option value="car">Car engine</option>
+              <option value="kettle">Electric kettle</option>
+              <option value="speaker">Speaker</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button id="loadPresetBtn" class="btn secondary" type="button">Load preset</button>
+            <button id="resetBtn" class="btn secondary" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="btn-row main-actions">
+          <button id="generateBtn" class="btn primary" type="button">Generate Sankey</button>
+          <button id="downloadBtn" class="btn secondary" type="button" disabled>Download PNG</button>
+        </div>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Diagram</h2>
+        <div id="chart" class="chart" aria-label="Sankey chart"></div>
+
+        <div class="divider"></div>
+
+        <h2>Results</h2>
+        <div id="results" class="results"></div>
+
+        <p class="hint">
+          Tip: If outputs sum to less than the input, that usually represents energy you did not label
+          (often heat, sound, deformation, etc.).
+        </p>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <small>
+        Made for physics classes: conserves energy, shows percentages, and supports multiple outputs.
+      </small>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
